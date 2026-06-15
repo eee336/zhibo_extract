@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zhibo-extract"
+version = "0.1.0"
+description = "Monitor Douyin live rooms, collect visible live-room information, and summarize sessions."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "httpx>=0.27",
+  "playwright>=1.44",
+  "PyYAML>=6.0",
+]
+
+[project.scripts]
+zhibo-extract = "zhibo_extract.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

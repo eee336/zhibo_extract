@@ -1,0 +1,46 @@
+browser:
+  user_data_dir: .douyin-profile
+  headless: false
+  channel: chromium
+  viewport:
+    width: 1440
+    height: 1000
+
+storage:
+  output_dir: sessions
+
+login:
+  url: "https://www.douyin.com/"
+
+discover:
+  following_url: "https://www.douyin.com/user/self?showTab=follow"
+  scroll_interval_seconds: 2
+
+monitor:
+  interval_seconds: 60
+  page_settle_seconds: 4
+  navigation_timeout_seconds: 45
+  idle_end_checks: 3
+  max_live_minutes:
+
+capture:
+  poll_seconds: 20
+  max_text_chars_per_snapshot: 6000
+  max_lines_per_snapshot: 160
+  keep_raw_snapshots: false
+  screenshot_on_start: true
+
+summary:
+  provider: auto
+  language: zh-CN
+  max_input_chars: 45000
+  base_url: "${OPENAI_BASE_URL:-https://api.openai.com/v1}"
+  api_key_env: OPENAI_API_KEY
+  model: "${OPENAI_MODEL:-gpt-4o-mini}"
+  temperature: 0.2
+
+anchors:
+  - name: 示例主播
+    profile_url: "https://www.douyin.com/user/SEC_UID"
+    live_url: ""
+
